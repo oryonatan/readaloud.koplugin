@@ -1,0 +1,9 @@
+readaloud.koplugin/bin/readaloud-audio
+__pycache__/
+server/venv/
+server/models/
+dist/
+opus/build/
+server/uv/
+server/copies.txt
+server/speed-test.wav

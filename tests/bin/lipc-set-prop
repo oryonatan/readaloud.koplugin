@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "SET $*" >> "${SIM_LIPC:-/tmp/sim-lipc}"
+[ "$2" = Connect ] && [ -f /tmp/sim-can-connect ] && { sleep 1; echo 1 > "${SIM_ROUTE:-/tmp/sim-route}"; echo "audioOutputChanged 1" >> /tmp/sim-events; }
+exit 0

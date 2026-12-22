@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$2" in
+audioOutputConnected) cat "${SIM_ROUTE:-/tmp/sim-route}" 2>/dev/null || echo 1 ;;
+BTstate) echo 2 ;;
+esac

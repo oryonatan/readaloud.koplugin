@@ -1,0 +1,2 @@
+#!/bin/sh
+[ "$2" = ListPaired ] && echo '{ address = "AA:BB:CC:DD:EE:FF", name = "Pods" }' || { read l; echo "TELL $l" >> "${SIM_LIPC:-/tmp/sim-lipc}"; }

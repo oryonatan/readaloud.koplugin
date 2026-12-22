@@ -1,0 +1,3 @@
+#!/bin/sh
+# What tests write to /tmp/sim-events comes out as events (once: btfd only).
+case "$2" in *btfd) : > /tmp/sim-events; exec tail -n +1 -f /tmp/sim-events ;; *) exec sleep 100000 ;; esac
