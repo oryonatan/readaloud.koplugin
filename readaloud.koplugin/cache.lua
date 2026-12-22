@@ -16,6 +16,34 @@ Cache.__index = Cache
 Cache.LIMITS = { 512, 1024, 2048, 5120, 10240, 0 } -- MB; 0: none
 Cache.DEFAULT_LIMIT = 2048
 
+local function readFile(path)
+    local f = io.open(path)
+    local text = f and f:read("*a") or ""
+    if f then f:close() end
+    return text
+end
+
+--- Where speech is kept, below KOReader's own folder.  The dot matters: it
+-- is thousands of small files, and home screens that look for books
+-- everywhere skip such folders.  Before 0.1.1 there was no dot; what was
+-- prepared then moves along.
+function Cache.folder(data)
+    local now, before = data .. "/.readaloud-cache", data .. "/readaloud-cache"
+    if lfs.attributes(now) or not lfs.attributes(before) then return now end
+    local books = before .. "/books/"
+    if lfs.attributes(books, "mode") == "directory" then
+        for name in lfs.dir(books) do
+            local list = name:match("^(.*)%.progress$")
+            if list and readFile(books .. name):find(" running", 1, true) then
+                local pid = tonumber(readFile(books .. list .. ".pid"))
+                -- Still being filled in the background: next time, then.
+                if pid and lfs.attributes("/proc/" .. pid, "mode") then return before end
+            end
+        end
+    end
+    return os.rename(before, now) and now or before
+end
+
 --- `o`: dir (of the plugin), cache_dir, voice, settings, tell(text)
 function Cache:new(o)
     setmetatable(o, self)

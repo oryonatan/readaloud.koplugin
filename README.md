@@ -18,7 +18,7 @@ you need nothing but the Kindle and your headphones while listening.
 - Speed, sleep timer (also "end of chapter"), voices, all in one panel.
 - Free and private with the included server: the text never leaves your home.
 
-**Status: first release (0.1.0).** It has been used on one Kindle model so
+**Status: early release (0.1.1).** It has been used on one Kindle model so
 far. Please report how it does on yours.
 
 ## What you need

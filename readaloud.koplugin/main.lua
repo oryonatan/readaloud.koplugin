@@ -146,8 +146,7 @@ function ReadAloud:onReaderReady()
     if not self.settings or self.reader then return end
     local set, ui = self.settings, self.ui
     self.book = part("book"):new(ui.document, part("sentences"))
-    local cache_dir = set.cache_dir ~= "" and set.cache_dir or DataStorage:getDataDir() .. "/readaloud-cache"
-    cache_dir = absolute(cache_dir)
+    local cache_dir = absolute(set.cache_dir ~= "" and set.cache_dir or part("cache").folder(DataStorage:getDataDir()))
     lfs.mkdir(cache_dir)
     self.voice = part("voice"):new({
         dir = here, cache_dir = cache_dir, wav = part("wav"),
